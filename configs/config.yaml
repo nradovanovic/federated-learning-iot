@@ -1,0 +1,51 @@
+federated:
+  num_clients: 5
+  num_rounds: 20
+  fraction_fit: 1.0
+  fraction_evaluate: 1.0
+  min_fit_clients: 3
+  min_evaluate_clients: 3
+  min_available_clients: 3
+  aggregation_method: "fedavg"
+
+model:
+  architecture: "transformer_autoencoder"
+  input_dim: 13
+  hidden_dim: 128
+  num_layers: 4
+  num_heads: 8
+  dropout: 0.1
+  activation: "gelu"
+
+training:
+  local_epochs: 5
+  batch_size: 64
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: "adam"
+  loss_function: "mse"
+
+data:
+  dataset_path: "Datasets"
+  iot_train: "iot_devices_dataset_for_training.csv"
+  iot_test: "iot_devices_dataset_for_testing.csv"
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  normalize: true
+  random_seed: 42
+  window_size: 20
+
+evaluation:
+  metrics: ["precision", "recall", "f1", "roc_auc", "confusion_matrix"]
+  threshold_tuning: false
+  anomaly_threshold: 0.5
+
+server:
+  address: "0.0.0.0"
+  port: 8080
+
+reproducibility:
+  seed: 42
+  deterministic: true
+

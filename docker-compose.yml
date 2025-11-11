@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  server:
+    build: .
+    container_name: fl_server
+    command: python src/server.py configs/config.yaml
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./Datasets:/app/Datasets
+      - ./data:/app/data
+      - ./configs:/app/configs
+    environment:
+      - PYTHONPATH=/app
+    networks:
+      - fl_network
+
+  client1:
+    build: .
+    container_name: fl_client_1
+    command: python scripts/run_client.py --cid 0 --server-address server:8080
+    volumes:
+      - ./Datasets:/app/Datasets
+      - ./data:/app/data
+      - ./configs:/app/configs
+    environment:
+      - PYTHONPATH=/app
+    depends_on:
+      - server
+    networks:
+      - fl_network
+
+  client2:
+    build: .
+    container_name: fl_client_2
+    command: python scripts/run_client.py --cid 1 --server-address server:8080
+    volumes:
+      - ./Datasets:/app/Datasets
+      - ./data:/app/data
+      - ./configs:/app/configs
+    environment:
+      - PYTHONPATH=/app
+    depends_on:
+      - server
+    networks:
+      - fl_network
+
+  client3:
+    build: .
+    container_name: fl_client_3
+    command: python scripts/run_client.py --cid 2 --server-address server:8080
+    volumes:
+      - ./Datasets:/app/Datasets
+      - ./data:/app/data
+      - ./configs:/app/configs
+    environment:
+      - PYTHONPATH=/app
+    depends_on:
+      - server
+    networks:
+      - fl_network
+
+networks:
+  fl_network:
+    driver: bridge
+
