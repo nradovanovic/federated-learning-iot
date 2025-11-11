@@ -41,7 +41,6 @@ env/
 data/
 models/
 documentation/
-results/
 logs/
 *.log
 
@@ -54,6 +53,7 @@ htmlcov/
 
 *.csv
 !requirements.txt
+!results/*.csv
 
 Datasets/*.csv
 
